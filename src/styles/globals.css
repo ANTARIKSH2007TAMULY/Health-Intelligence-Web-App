@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.25), transparent 35%),
+    radial-gradient(circle at 85% 30%, rgba(20, 184, 166, 0.2), transparent 45%),
+    radial-gradient(circle at 60% 90%, rgba(139, 92, 246, 0.2), transparent 40%);
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  @apply rounded-2xl border border-white/20 bg-white/10 shadow-xl backdrop-blur-xl transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply -translate-y-1 shadow-2xl;
+}
+
+/* ── Dark Theme Text Contrast (default) ── */
+h1, h2, h3, h4 {
+  @apply text-white;
+}
+
+p, label, span {
+  @apply text-slate-200;
+}
+
+/* Stronger text inside glass cards */
+.glass-card p,
+.glass-card span {
+  @apply text-slate-200;
+}
+
+.glass-card label {
+  @apply text-slate-200;
+}
+
+/* Helper / description text */
+.glass-card .text-xs.text-slate-400 {
+  @apply text-slate-400;
+}
+
+/* Input placeholder contrast */
+input::placeholder,
+textarea::placeholder {
+  @apply text-slate-400;
+}
+
+/* Select option text */
+select option {
+  @apply bg-slate-900 text-white;
+}
+
+/* ── Light Theme ── */
+.light body {
+  @apply bg-slate-100 text-slate-900;
+  background-image: none;
+}
+
+.light .glass-card {
+  @apply border-slate-200/70 bg-white/80 shadow-lg;
+}
+
+.light h1, .light h2, .light h3, .light h4 {
+  @apply text-gray-900;
+}
+
+.light p, .light label, .light span {
+  @apply text-gray-800;
+}
+
+.light .glass-card p,
+.light .glass-card span {
+  @apply text-gray-800;
+}
+
+.light .glass-card label {
+  @apply text-gray-800;
+}
+
+/* ── Light Theme: Override hardcoded dark-mode text classes ── */
+.light .text-white {
+  color: #111827 !important; /* gray-900 */
+}
+
+.light .text-slate-300,
+.light .text-slate-200 {
+  color: #1f2937 !important; /* gray-800 */
+}
+
+.light .text-slate-400 {
+  color: #4b5563 !important; /* gray-600 */
+}
+
+.light .text-cyan-200 {
+  color: #0e7490 !important; /* cyan-700 */
+}
+
+.light .text-cyan-300 {
+  color: #0891b2 !important; /* cyan-600 */
+}
+
+.light .text-rose-200 {
+  color: #be123c !important; /* rose-700 */
+}
+
+.light .text-amber-200 {
+  color: #92400e !important; /* amber-800 */
+}
+
+/* ── Light Theme: Inputs ── */
+.light input::placeholder,
+.light textarea::placeholder {
+  @apply text-slate-500;
+}
+
+.light input,
+.light textarea,
+.light select {
+  @apply text-slate-900;
+}
+
+.light .glass-card input,
+.light .glass-card textarea,
+.light .glass-card select {
+  @apply border-slate-300 bg-white/70 text-gray-900;
+}
+
+.light input[type="range"] {
+  accent-color: #0891b2;
+}
+
+/* ── Light Theme: Buttons ── */
+.light .bg-white\/10,
+.light .bg-white\/5 {
+  background-color: rgba(241, 245, 249, 0.8) !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.light .bg-white\/20 {
+  background-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+.light .bg-black\/20 {
+  background-color: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* ── Light Theme: Navbar ── */
+.light header {
+  @apply border-slate-200 bg-white/80;
+}
+
+.light .border-white\/10 {
+  border-color: #e2e8f0 !important;
+}
+
+.light .border-white\/20 {
+  border-color: #cbd5e1 !important;
+}
+
+.light .border-white\/15 {
+  border-color: #cbd5e1 !important;
+}
+
+/* ── Light Theme: Section headings ── */
+.light .text-cyan-400 {
+  color: #0e7490 !important;
+}
